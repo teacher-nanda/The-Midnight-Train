@@ -1031,8 +1031,8 @@ p.quiz=[
 {q:'What does Wilbur tell Maggie about his life?',o:['Mr Bagdale is dying and has handed him the keys to the shop','He has sold the shop and plans to move to London','He has won a place at Oxford at last','He has asked Edward to leave Sheffield'],a:0,e:'He told her that Mr Bagdale was dying and had, quite literally, handed him the keys to the shop.'},
 {q:'What does Maggie give Wilbur’s racing mind?',o:['The commas and the full stops','A map and a compass','A light to head for','A new chapter every year'],a:0,e:'His mind had been racing since Dougie died, like a sentence without punctuation. Maggie gave him the commas and the full stops.'}
 ];
-p.vocab.forEach(v=>{if(v.w==='anaesthetic'){v.w='anesthetic';v.cx=v.cx.replace('anaesthetic','anesthetic');v.blank=v.blank.replace('anaesthetic','anesthetic');v.bk='“…even as work became a kind of anaesthetic, she had never fully left his mind.” (chapter “Warm White Wine”; the book spells it “anaesthetic”)';v.ex=v.ex.map(x=>x.replace('anaesthetic','anesthetic'))}
- if(v.w==='agoraphobia')v.cx=v.cx.replace('centres','centers')});
+p.vocab.forEach(v=>{if(v.w==='anaesthetic'){v.w='anesthetic';if(v.cx)v.cx=v.cx.replace('anaesthetic','anesthetic');v.blank=v.blank.replace('anaesthetic','anesthetic');v.bk='“…even as work became a kind of anaesthetic, she had never fully left his mind.” (chapter “Warm White Wine”; the book spells it “anaesthetic”)';v.ex=v.ex.map(x=>x.replace('anaesthetic','anesthetic'))}
+ if(v.w==='agoraphobia'&&v.cx)v.cx=v.cx.replace('centres','centers')});
 })();
 /* Part 7: puzzle is 4 pieces plus 1 extra card */
 (function(){const p=P.find(x=>x.id===7);if(!p||p.locked)return;
@@ -1045,6 +1045,10 @@ p.who.unshift({q:'I think the trouble with life is we do things because we shoul
 const i=p.quiz.findIndex(x=>/Crucible Theatre, what does seeing Maggie feel/.test(x.q));
 if(i>-1)p.quiz[i]={q:'In the cemetery, Wilbur says Maggie was “the only shining thing” on the night of the concert. Which art word does he borrow to explain it?',o:['Chiaroscuro','Perspective','Silhouette','Mosaic'],a:0,e:'“Chiaroscuro … the one that explains light and dark in old paintings.” Wilbur: “You were the only shining thing.”'};
 })();
+/* Part 8: spelling in word options */
+P.forEach(p=>(p.vocab||[]).forEach(v=>{if(v.d)v.d=v.d.map(x=>x==='anaesthetic'?'anesthetic':x)}));
+/* Part 8: puzzle extra card */
+(function(){const p=P.find(x=>x.id===8);if(p&&!p.locked&&!p.decoy)p.decoy='Maggie decides to stay in London for good.'})();
 renderReadto();renderBoard();renderPart();renderBar();renderSetup();
 /* keep the title on one line across the full width, whatever font is loaded */
 function fitTitle(){
