@@ -191,6 +191,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .toast.show{opacity:1}
 .foot{margin-top:40px;color:var(--muted);font-size:17px;display:grid;gap:4px}
 .vc .acc{background:var(--bg);border:1px dashed var(--line);border-radius:6px;padding:8px 10px;font-size:18px;display:grid;gap:2px}.vc .acc .hint{display:block}.vc .act{display:flex;flex-wrap:wrap;gap:8px}.vc .act .btn{font-size:20px;padding:7px 12px}
+.hsgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.hsgrid>.card{margin:0}@media(max-width:760px){.hsgrid{grid-template-columns:1fr}}
 </style>
 </head><body>
 <div class="wrap">
@@ -429,8 +430,8 @@ function rRetell(p,el){
 function rHotseat(p,el){
   const st=cst(p);const chars=[...new Set(p.who.map(w=>w.a).filter(a=>!/^someone$/i.test(a)))];if(!chars.includes('Wilbur'))chars.unshift('Wilbur');
   const starters=['Why did you…?','How did you feel when…?','What would you do differently?','Who can you trust?','What are you most afraid of?','What do you want most?'];
-  el.innerHTML=`<h3>Hot Seat Car</h3><p class="how">One student sits in the hot seat and answers as a character from this part. The others ask questions in English, using the starters or the questions below. Keep going for three minutes. The best question and the best answer each score 1 point.</p><div class="card"><div id="hs"><div class="qtext">Draw a character for the hot seat.</div></div><div class="btns"><button class="btn lamp" id="hd">Draw a character</button></div></div>
-  <div class="card"><div class="eyebrow">Question starters</div><div class="forb">${starters.map(s=>`<span class="pill" style="border-color:var(--line);color:inherit">${s}</span>`).join('')}</div><div class="eyebrow">Questions from the recap</div><ul class="alllist">${p.stops.map(s=>`<li><span>${s.ask}</span></li>`).join('')}</ul></div>`;
+  el.innerHTML=`<h3>Hot Seat Car</h3><p class="how">One student sits in the hot seat and answers as a character from this part. The others ask questions in English, using the starters or the questions below. Keep going for three minutes. The best question and the best answer each score 1 point.</p><div class="hsgrid"><div class="card"><div id="hs"><div class="qtext">Draw a character for the hot seat.</div></div><div class="btns"><button class="btn lamp" id="hd">Draw a character</button></div></div>
+  <div class="card"><div class="eyebrow">Question starters</div><div class="forb">${starters.map(s=>`<span class="pill" style="border-color:var(--line);color:inherit">${s}</span>`).join('')}</div><div class="eyebrow">Questions from the recap</div><ul class="alllist">${p.stops.map(s=>`<li><span>${s.ask}</span></li>`).join('')}</ul></div></div>`;
   $('#hd').onclick=()=>{const c=chars[pickNew(st,chars.length)];
     $('#hs').innerHTML=`<div class="eyebrow">In the hot seat</div><div class="bigtxt">${c}</div><div id="ht"></div><div class="btns"><button class="btn lamp" id="h1">Great question +1</button><button class="btn lamp" id="h2">Great answer +1</button></div>`;
     cTimer($('#ht'),180,'Start 3 minutes');$('#h1').onclick=()=>award(1,'great question');$('#h2').onclick=()=>award(1,'great answer')};
@@ -750,6 +751,17 @@ if(i>-1)p.quiz[i]={q:'In the cemetery, Wilbur says Maggie was “the only shinin
 P.forEach(p=>(p.vocab||[]).forEach(v=>{if(v.d)v.d=v.d.map(x=>x==='anaesthetic'?'anesthetic':x)}));
 /* Part 8: puzzle extra card */
 (function(){const p=P.find(x=>x.id===8);if(p&&!p.locked&&!p.decoy)p.decoy='Maggie decides to stay in London for good.'})();
+/* Part 8: windows, one chapter each, short */
+(function(){const p=P.find(x=>x.id===8);if(!p||p.locked)return;
+p.stops=[
+{when:'1969, a cemetery bench',title:'Chiaroscuro',pg:'The Cemetery',text:'In 1969 the train stops at a cemetery, where Wilbur sits by his brother Dougie’s grave. Maggie finds him, calls him “trouble,” and says she left teacher-training for art. He tells her she was “the only shining thing” on the night of the concert.',ask:'Do you ever talk to someone who is no longer there? What would they say back?'},
+{when:'Off track',title:'Something got through',pg:'All Shook Up',text:'Wilbur speaks to his younger self, but the young man does not hear him. Agnes says something got through and warns that if the track switches, Wilbur and the whole Midnight Train disappear. Out of the window they see New Year’s Eve, 1969: Maggie, caught in a snowstorm, knocks on Wilbur’s door.',ask:'Is it good to live a life that is not the best one possible?'},
+{when:'A phone call and a move',title:'A date that went nowhere',pg:'Trapezium',text:'Maggie phones to say she broke up with Edward the month before. Wilbur finds the courage to ask her on a date and she agrees, but two days later she gets an incredible offer and moves to London. The date led nowhere.',ask:'What was the real cost of timing here?'},
+{when:'Another phone call',title:'Coming home',pg:'Nineteen Months',text:'Out of the train window, Wilbur gets a phone call from Maggie. She is unhappy in London and is coming home.',ask:'Is it harder to leave someone or to wait for them?'},
+{when:'Sheffield Crucible Theatre',title:'Hello, trouble',pg:'Warm White Wine',text:'In the lobby of the brand new Crucible Theatre, seeing Maggie feels like relief to Wilbur, as if a part of him had not breathed for a year. She says, “Hello, trouble.” He tells her that Mr Bagdale is dying and has handed him the keys to the shop.',ask:'Which of them is the brave one?'},
+{when:'A quiet street, then the best years',title:'Kiss me, Wilbur',pg:'The Courage It Takes to Love',text:'Maggie says it feels like the most natural thing in the world to be home. Out on a quiet street she tells him, “Kiss me, Wilbur,” and friends become something deeper. She gives his racing mind “the commas and the full stops.”',ask:'Are you a wind person or a light person?'}
+];
+})();
 renderReadto();renderBoard();renderPart();renderBar();renderSetup();
 /* keep the title on one line across the full width, whatever font is loaded */
 function fitTitle(){
